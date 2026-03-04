@@ -1,0 +1,17 @@
+module.exports = {
+  apps: [
+    {
+      name: "moneyad",
+      script: "npm",
+      args: "run dev:all", // سكريبت لتشغيل الباك والفرونت سوا
+      env: {
+        NODE_ENV: "development",
+        PORT: 5000,
+        BOT_TOKEN: "7813965749:AAGQhPpR9riwCnWQLtmbOk-FjSQl251JfVE",
+        DATABASE_URL: "postgresql://neondb_owner:npg_lwuBXiP9DIh5@ep-flat-water-a8qbrxyo-pooler.eastus2.azure.neon.tech/neondb?sslmode=require",
+        APP_URL: "http://13.48.178.78:5000",      // غيّره حسب سيرفرك لاحقًا
+        REPL_URL: "http://13.48.178.78:5173"      // ده رابط الواجهة
+      }
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+import bcrypt from "bcryptjs";
+import { authenticator } from "otplib";
+import QRCode from "qrcode";
+import crypto from "crypto";
+import { db } from "./db";
+import { adminUsers, adminSessions } from "@shared/schema";
+import { eq, and, gt } from "drizzle-orm";
+
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
+const APP_NAME = "DarkCode Admin";
+
+export async function initializeAdminUser() {
+  try {
+    const existing = await db.select().from(adminUsers).where(eq(adminUsers.email, ADMIN_EMAIL));
+    
+    if (existing.length === 0) {
+      const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 12);
+      await db.insert(adminUsers).values({
+        email: ADMIN_EMAIL,
+        passwordHash,
+        twoFactorEnabled: false,
+      });
+      console.log("✅ Admin user created successfully");
+    } else {
+      const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 12);
+      await db.update(adminUsers)
+        .set({ passwordHash })
+        .where(eq(adminUsers.email, ADMIN_EMAIL));
+      console.log("✅ Admin user password updated");
+    }
+  } catch (error) {
+    console.error("Failed to initialize admin user:", error);
+  }
+}
+
+export async function validateAdminLogin(email: string, password: string): Promise<{
+  success: boolean;
+  admin?: any;
+  error?: string;
+  requiresTwoFactor?: boolean;
+}> {
+  try {
+    const [admin] = await db.select().from(adminUsers).where(eq(adminUsers.email, email));
+    
+    if (!admin) {
+      return { success: false, error: "البريد الإلكتروني أو كلمة المرور غير صحيحة" };
+    }
+
+    if (admin.lockedUntil && new Date(admin.lockedUntil) > new Date()) {
+      const remainingMinutes = Math.ceil((new Date(admin.lockedUntil).getTime() - Date.now()) / 60000);
+      return { success: false, error: `الحساب مغلق. حاول مرة أخرى بعد ${remainingMinutes} دقيقة` };
+    }
+
+    const isValid = await bcrypt.compare(password, admin.passwordHash);
+    
+    if (!isValid) {
+      const newAttempts = admin.failedLoginAttempts + 1;
+      const updates: any = { failedLoginAttempts: newAttempts };
+      
+      if (newAttempts >= 5) {
+        updates.lockedUntil = new Date(Date.now() + 30 * 60 * 1000);
+      }
+      
+      await db.update(adminUsers).set(updates).where(eq(adminUsers.id, admin.id));
+      return { success: false, error: "البريد الإلكتروني أو كلمة المرور غير صحيحة" };
+    }
+
+    await db.update(adminUsers).set({
+      failedLoginAttempts: 0,
+      lockedUntil: null,
+      lastLogin: new Date(),
+    }).where(eq(adminUsers.id, admin.id));
+
+    if (admin.twoFactorEnabled) {
+      return { success: true, admin, requiresTwoFactor: true };
+    }
+
+    return { success: true, admin };
+  } catch (error) {
+    console.error("Admin login error:", error);
+    return { success: false, error: "حدث خطأ في النظام" };
+  }
+}
+
+export async function createAdminSession(adminId: number, twoFactorVerified: boolean = false): Promise<string> {
+  const sessionToken = crypto.randomBytes(64).toString("hex");
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  
+  await db.delete(adminSessions).where(eq(adminSessions.adminId, adminId));
+  
+  await db.insert(adminSessions).values({
+    adminId,
+    sessionToken,
+    twoFactorVerified,
+    expiresAt,
+  });
+  
+  return sessionToken;
+}
+
+export async function validateAdminSession(sessionToken: string): Promise<{
+  valid: boolean;
+  admin?: any;
+  session?: any;
+}> {
+  try {
+    const [session] = await db.select()
+      .from(adminSessions)
+      .where(and(
+        eq(adminSessions.sessionToken, sessionToken),
+        gt(adminSessions.expiresAt, new Date())
+      ));
+    
+    if (!session) {
+      return { valid: false };
+    }
+    
+    const [admin] = await db.select().from(adminUsers).where(eq(adminUsers.id, session.adminId));
+    
+    if (!admin) {
+      return { valid: false };
+    }
+    
+    return { valid: true, admin, session };
+  } catch (error) {
+    console.error("Session validation error:", error);
+    return { valid: false };
+  }
+}
+
+export async function setup2FA(adminId: number): Promise<{ secret: string; qrCode: string }> {
+  const secret = authenticator.generateSecret();
+  const [admin] = await db.select().from(adminUsers).where(eq(adminUsers.id, adminId));
+  
+  const otpauthUrl = authenticator.keyuri(admin.email, APP_NAME, secret);
+  const qrCode = await QRCode.toDataURL(otpauthUrl);
+  
+  await db.update(adminUsers)
+    .set({ twoFactorSecret: secret })
+    .where(eq(adminUsers.id, adminId));
+  
+  return { secret, qrCode };
+}
+
+export async function verify2FACode(adminId: number, code: string): Promise<boolean> {
+  const [admin] = await db.select().from(adminUsers).where(eq(adminUsers.id, adminId));
+  
+  if (!admin || !admin.twoFactorSecret) {
+    return false;
+  }
+  
+  return authenticator.verify({ token: code, secret: admin.twoFactorSecret });
+}
+
+export async function enable2FA(adminId: number, code: string): Promise<boolean> {
+  const isValid = await verify2FACode(adminId, code);
+  
+  if (isValid) {
+    await db.update(adminUsers)
+      .set({ twoFactorEnabled: true })
+      .where(eq(adminUsers.id, adminId));
+    return true;
+  }
+  
+  return false;
+}
+
+export async function verify2FASession(sessionToken: string, code: string): Promise<boolean> {
+  const { valid, admin, session } = await validateAdminSession(sessionToken);
+  
+  if (!valid || !admin) {
+    return false;
+  }
+  
+  const isValid = await verify2FACode(admin.id, code);
+  
+  if (isValid) {
+    await db.update(adminSessions)
+      .set({ twoFactorVerified: true })
+      .where(eq(adminSessions.sessionToken, sessionToken));
+    return true;
+  }
+  
+  return false;
+}
+
+export async function destroyAdminSession(sessionToken: string): Promise<void> {
+  await db.delete(adminSessions).where(eq(adminSessions.sessionToken, sessionToken));
+}
+
+export async function requiresFullAuth(sessionToken: string): Promise<{
+  authenticated: boolean;
+  requires2FA: boolean;
+  admin?: any;
+}> {
+  const { valid, admin, session } = await validateAdminSession(sessionToken);
+  
+  if (!valid) {
+    return { authenticated: false, requires2FA: false };
+  }
+  
+  if (admin.twoFactorEnabled && !session.twoFactorVerified) {
+    return { authenticated: true, requires2FA: true, admin };
+  }
+  
+  return { authenticated: true, requires2FA: false, admin };
+}
