@@ -76,49 +76,53 @@ app.use((req, res, next) => {
 
       console.log("🔄 Setting up Telegram bot...");
 
-      // Webhook
-      const webhookResponse = await fetch(`https://api.telegram.org/bot${botToken}/setWebhook`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          url: webhookUrl,
-          allowed_updates: ['message', 'callback_query']
-        })
-      });
-
-      // Commands
-      await fetch(`https://api.telegram.org/bot${botToken}/setMyCommands`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          commands: [
-            { command: "start", description: "🚀 Start earning with TeleEarn" },
-            { command: "help", description: "📚 Show help and commands" },
-            { command: "stats", description: "📊 View your earnings stats" }
-          ]
-        })
-      });
-
-      // Menu Button
-      await fetch(`https://api.telegram.org/bot${botToken}/setChatMenuButton`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          menu_button: {
-            type: "web_app",
-            text: "💰 Open TeleEarn",
-            web_app: { url: webAppUrl }
-          }
-        })
-      });
-
-      const webhookResult = await webhookResponse.json();
-      if (webhookResult.ok) {
-        console.log("✅ Bot webhook set");
-        console.log("🌐 Webhook URL:", webhookUrl);
-        console.log("📱 Web App URL:", webAppUrl);
+      if (process.env.VERCEL) {
+        console.log("⏭️ Skipping webhook setup on Vercel build/start (should be handled elsewhere or via API)");
       } else {
-        console.error("❌ Webhook error:", webhookResult.description);
+        // Webhook
+        const webhookResponse = await fetch(`https://api.telegram.org/bot${botToken}/setWebhook`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url: webhookUrl,
+            allowed_updates: ['message', 'callback_query']
+          })
+        });
+
+        // Commands
+        await fetch(`https://api.telegram.org/bot${botToken}/setMyCommands`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            commands: [
+              { command: "start", description: "🚀 Start earning with TeleEarn" },
+              { command: "help", description: "📚 Show help and commands" },
+              { command: "stats", description: "📊 View your earnings stats" }
+            ]
+          })
+        });
+
+        // Menu Button
+        await fetch(`https://api.telegram.org/bot${botToken}/setChatMenuButton`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            menu_button: {
+              type: "web_app",
+              text: "💰 Open TeleEarn",
+              web_app: { url: webAppUrl }
+            }
+          })
+        });
+
+        const webhookResult = await webhookResponse.json();
+        if (webhookResult.ok) {
+          console.log("✅ Bot webhook set");
+          console.log("🌐 Webhook URL:", webhookUrl);
+          console.log("📱 Web App URL:", webAppUrl);
+        } else {
+          console.error("❌ Webhook error:", webhookResult.description);
+        }
       }
     } catch (error) {
       console.error("❌ Telegram bot setup error:", error);
@@ -142,10 +146,14 @@ app.use((req, res, next) => {
 
   // Start server
   const port = process.env.PORT || 5000;
-  server.listen({ port, host: "0.0.0.0", reusePort: true }, () => {
-    log(`🚀 Server running on port ${port}`);
+  if (!process.env.VERCEL) {
+    server.listen({ port, host: "0.0.0.0", reusePort: true }, () => {
+      log(`🚀 Server running on port ${port}`);
 
-    // Start scheduled tasks
-    startScheduledTasks();
-  });
+      // Start scheduled tasks
+      startScheduledTasks();
+    });
+  }
 })();
+
+export default app;
