@@ -1,0 +1,288 @@
+03:54:10.843 Running build in Washington, D.C., USA (East) – iad1
+03:54:10.843 Build machine configuration: 2 cores, 8 GB
+03:54:10.987 Cloning github.com/meeliisssaa89-tech/Tma-1 (Branch: main, Commit: 9e31b4a)
+03:54:10.988 Previous build caches not available.
+03:54:11.268 Cloning completed: 281.000ms
+03:54:13.617 Running "vercel build"
+03:54:15.022 Running "install" command: `npm install`...
+03:54:18.500 npm warn deprecated crypto@1.0.1: This package is no longer supported. It's now a built-in Node module. If you've depended on crypto, you should switch to the one that's built-in.
+03:54:19.254 npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+03:54:19.443 npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+03:54:26.309 
+03:54:26.310 added 524 packages, and audited 525 packages in 11s
+03:54:26.310 
+03:54:26.310 65 packages are looking for funding
+03:54:26.311   run `npm fund` for details
+03:54:26.334 
+03:54:26.334 8 vulnerabilities (7 moderate, 1 high)
+03:54:26.335 
+03:54:26.335 To address issues that do not require attention, run:
+03:54:26.335   npm audit fix
+03:54:26.335 
+03:54:26.335 To address all issues (including breaking changes), run:
+03:54:26.335   npm audit fix --force
+03:54:26.335 
+03:54:26.335 Run `npm audit` for details.
+03:54:26.571 
+03:54:26.571 > rest-express@1.0.0 vercel-build
+03:54:26.571 > vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+03:54:26.571 
+03:54:26.797 [36mvite v5.4.21 [32mbuilding for production...[36m[39m
+03:54:26.853 transforming...
+03:54:30.929 [32m✓[39m 1774 modules transformed.
+03:54:31.420 rendering chunks...
+03:54:31.433 computing gzip size...
+03:54:31.451 [2m../dist/public/[22m[32mindex.html                 [39m[1m[2m  2.65 kB[22m[1m[22m[2m │ gzip:   0.90 kB[22m
+03:54:31.452 [2m../dist/public/[22m[2massets/[22m[35mindex-B9Iqaqzb.css  [39m[1m[2m 87.27 kB[22m[1m[22m[2m │ gzip:  14.23 kB[22m
+03:54:31.452 [2m../dist/public/[22m[2massets/[22m[36mindex-DzPGdnBx.js   [39m[1m[33m556.00 kB[39m[22m[2m │ gzip: 156.67 kB[22m
+03:54:31.452 [32m✓ built in 4.63s[39m
+03:54:31.453 [33m
+03:54:31.453 (!) Some chunks are larger than 500 kB after minification. Consider:
+03:54:31.453 - Using dynamic import() to code-split the application
+03:54:31.453 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+03:54:31.453 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+03:54:31.502 
+03:54:31.502   dist/index.js  169.7kb
+03:54:31.502 
+03:54:31.502 ⚡ Done in 15ms
+03:54:31.542 Installing dependencies...
+03:54:32.381 
+03:54:32.382 up to date in 787ms
+03:54:32.382 
+03:54:32.382 65 packages are looking for funding
+03:54:32.383   run `npm fund` for details
+03:54:32.395 Running "npm run vercel-build"
+03:54:32.484 
+03:54:32.484 > rest-express@1.0.0 vercel-build
+03:54:32.485 > vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+03:54:32.485 
+03:54:32.692 [36mvite v5.4.21 [32mbuilding for production...[36m[39m
+03:54:32.745 transforming...
+03:54:37.074 [32m✓[39m 1774 modules transformed.
+03:54:37.428 rendering chunks...
+03:54:37.440 computing gzip size...
+03:54:37.457 [2m../dist/public/[22m[32mindex.html                 [39m[1m[2m  2.65 kB[22m[1m[22m[2m │ gzip:   0.90 kB[22m
+03:54:37.457 [2m../dist/public/[22m[2massets/[22m[35mindex-B9Iqaqzb.css  [39m[1m[2m 87.27 kB[22m[1m[22m[2m │ gzip:  14.23 kB[22m
+03:54:37.458 [2m../dist/public/[22m[2massets/[22m[36mindex-DzPGdnBx.js   [39m[1m[33m556.00 kB[39m[22m[2m │ gzip: 156.67 kB[22m
+03:54:37.458 [33m
+03:54:37.458 (!) Some chunks are larger than 500 kB after minification. Consider:
+03:54:37.458 - Using dynamic import() to code-split the application
+03:54:37.458 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+03:54:37.458 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+03:54:37.459 [32m✓ built in 4.74s[39m
+03:54:37.512 
+03:54:37.512   dist/index.js  169.7kb
+03:54:37.512 
+03:54:37.512 ⚡ Done in 16ms
+03:54:37.738 Using TypeScript 5.6.3 (local user-provided)
+03:54:41.727 api/index.ts(5,19): error TS7016: Could not find a declaration file for module 'node-fetch'. '/vercel/path0/node_modules/node-fetch/lib/index.js' implicitly has an 'any' type.
+03:54:41.728   Try `npm i --save-dev @types/node-fetch` if it exists or add a new declaration (.d.ts) file containing `declare module 'node-fetch';`
+03:54:41.728 api/index.ts(25,13): error TS7006: Parameter 'err' implicitly has an 'any' type.
+03:54:41.728 
+03:54:44.535 server/routes.ts(345,84): error TS18048: 'user' is possibly 'undefined'.
+03:54:44.535 server/routes.ts(376,71): error TS18046: 'error' is of type 'unknown'.
+03:54:44.536 server/routes.ts(528,91): error TS2339: Property 'startsWith' does not exist on type 'never'.
+03:54:44.536 server/routes.ts(529,41): error TS2339: Property 'split' does not exist on type 'never'.
+03:54:44.536 server/routes.ts(587,91): error TS2339: Property 'startsWith' does not exist on type 'never'.
+03:54:44.537 server/routes.ts(588,41): error TS2339: Property 'split' does not exist on type 'never'.
+03:54:44.537 server/routes.ts(625,9): error TS2561: Object literal may only specify known properties, but 'referredBy' does not exist in type 'Partial<{ id: number; telegramId: string; username: string; firstName: string; lastName: string | null; points: number; coinBalance: number; usdBalance: number; egpBalance: number; investmentUsdBalance: number; ... 7 more ...; createdAt: Date; }>'. Did you mean to write 'referredById'?
+03:54:44.537 server/routes.ts(867,73): error TS18046: 'error' is of type 'unknown'.
+03:54:44.537 server/routes.ts(1457,38): error TS7006: Parameter 'p' implicitly has an 'any' type.
+03:54:44.539 server/routes.ts(1566,43): error TS7006: Parameter 'inv' implicitly has an 'any' type.
+03:54:44.540 server/routes.ts(1627,43): error TS7006: Parameter 'inv' implicitly has an 'any' type.
+03:54:44.540 server/routes.ts(1858,79): error TS18046: 'error' is of type 'unknown'.
+03:54:44.540 server/routes.ts(1871,11): error TS18046: 'error' is of type 'unknown'.
+03:54:44.540 server/routes.ts(1872,80): error TS18046: 'error' is of type 'unknown'.
+03:54:44.540 server/routes.ts(1874,83): error TS18046: 'error' is of type 'unknown'.
+03:54:44.540 server/routes.ts(1974,76): error TS18046: 'error' is of type 'unknown'.
+03:54:44.540 server/routes.ts(2012,79): error TS18046: 'error' is of type 'unknown'.
+03:54:44.541 server/routes.ts(2139,11): error TS18046: 'error' is of type 'unknown'.
+03:54:44.541 server/routes.ts(2140,84): error TS18046: 'error' is of type 'unknown'.
+03:54:44.541 server/routes.ts(2142,87): error TS18046: 'error' is of type 'unknown'.
+03:54:44.541 server/routes.ts(2357,85): error TS7006: Parameter 'id' implicitly has an 'any' type.
+03:54:44.541 server/routes.ts(2876,13): error TS2769: No overload matches this call.
+03:54:44.541   Overload 1 of 2, '(input: string | URL | Request, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+03:54:44.541     Object literal may only specify known properties, and 'timeout' does not exist in type 'RequestInit'.
+03:54:44.541   Overload 2 of 2, '(input: URL | RequestInfo, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+03:54:44.542     Object literal may only specify known properties, and 'timeout' does not exist in type 'RequestInit'.
+03:54:44.542 server/routes.ts(2906,82): error TS18046: 'error' is of type 'unknown'.
+03:54:44.544 server/routes.ts(2908,91): error TS18046: 'error' is of type 'unknown'.
+03:54:44.549 server/routes.ts(2934,16): error TS18046: 'error' is of type 'unknown'.
+03:54:44.550 
+03:54:44.620 server/vite.ts(43,5): error TS2322: Type '{ middlewareMode: boolean; hmr: { server: Server<typeof IncomingMessage, typeof ServerResponse>; }; allowedHosts: boolean; }' is not assignable to type 'ServerOptions'.
+03:54:44.620   Types of property 'allowedHosts' are incompatible.
+03:54:44.620     Type 'boolean' is not assignable to type 'true | string[] | undefined'.
+03:54:44.620 
+03:54:45.381 server/storage.ts(193,49): error TS2304: Cannot find name 'adTasks'.
+03:54:45.381 server/storage.ts(193,67): error TS2304: Cannot find name 'adTasks'.
+03:54:45.381 server/storage.ts(198,19): error TS2304: Cannot find name 'adTasks'.
+03:54:45.381 server/storage.ts(213,14): error TS2352: Conversion of type '{ id: number; pointsPerView: number; dailyLimit: number; cooldownSeconds: number; cooldownMinutes: string; isActive: true; createdAt: Date; }' to type '{ id: number; isActive: boolean; pointsPerView: number; dailyLimit: number; cooldownSeconds: number; cooldownMinutes: number; }' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+03:54:45.381   Types of property 'cooldownMinutes' are incompatible.
+03:54:45.381     Type 'string' is not comparable to type 'number'.
+03:54:45.382 server/storage.ts(744,41): error TS2339: Property 'db' does not exist on type 'DatabaseStorage'.
+03:54:45.382 server/storage.ts(757,18): error TS2339: Property 'db' does not exist on type 'DatabaseStorage'.
+03:54:45.382 server/storage.ts(763,18): error TS2339: Property 'db' does not exist on type 'DatabaseStorage'.
+03:54:45.382 
+03:54:51.414 client/src/pages/investment.tsx(67,15): error TS2559: Type '"Please deposit money first"' has no properties in common with type 'Toast'.
+03:54:51.415 client/src/pages/investment.tsx(70,15): error TS2559: Type '"🎉 Successfully subscribed to investment package!"' has no properties in common with type 'Toast'.
+03:54:51.415 client/src/pages/investment.tsx(78,53): error TS2554: Expected 1 arguments, but got 2.
+03:54:51.415 client/src/pages/investment.tsx(102,52): error TS2554: Expected 1 arguments, but got 2.
+03:54:51.415 client/src/pages/investment.tsx(135,40): error TS2554: Expected 1 arguments, but got 2.
+03:54:51.415 client/src/pages/investment.tsx(292,66): error TS2345: Argument of type 'Date' is not assignable to parameter of type 'string'.
+03:54:51.415 client/src/pages/investment.tsx(294,74): error TS2345: Argument of type 'Date' is not assignable to parameter of type 'string'.
+03:54:51.416 
+03:54:51.987 client/src/pages/free-gift.tsx(20,31): error TS2339: Property 'webApp' does not exist on type 'TelegramHook'.
+03:54:51.988 
+03:54:52.347 client/src/pages/big-task.tsx(73,13): error TS2559: Type '"Submission sent successfully! Waiting for review."' has no properties in common with type 'Toast'.
+03:54:52.348 client/src/pages/big-task.tsx(80,55): error TS2554: Expected 1 arguments, but got 2.
+03:54:52.348 client/src/pages/big-task.tsx(142,37): error TS2554: Expected 1 arguments, but got 2.
+03:54:52.348 client/src/pages/big-task.tsx(147,50): error TS2554: Expected 1 arguments, but got 2.
+03:54:52.348 
+03:54:52.478 client/src/pages/admin.tsx(168,49): error TS2559: Type '"Withdrawal request approved!"' has no properties in common with type 'Toast'.
+03:54:52.479 client/src/pages/admin.tsx(171,98): error TS2554: Expected 1 arguments, but got 2.
+03:54:52.479 client/src/pages/admin.tsx(183,49): error TS2559: Type '"Withdrawal request rejected and amount refunded!"' has no properties in common with type 'Toast'.
+03:54:52.480 client/src/pages/admin.tsx(186,97): error TS2554: Expected 1 arguments, but got 2.
+03:54:52.480 
+03:54:53.138 client/src/components/wallet-section.tsx(93,13): error TS2559: Type 'string' has no properties in common with type 'Toast'.
+03:54:53.138 client/src/components/wallet-section.tsx(105,49): error TS2554: Expected 1 arguments, but got 2.
+03:54:53.139 client/src/components/wallet-section.tsx(126,25): error TS2339: Property 'rates' does not exist on type '{}'.
+03:54:53.139 client/src/components/wallet-section.tsx(136,32): error TS2339: Property 'rates' does not exist on type '{}'.
+03:54:53.139 client/src/components/wallet-section.tsx(136,43): error TS7006: Parameter 'r' implicitly has an 'any' type.
+03:54:53.139 client/src/components/wallet-section.tsx(175,13): error TS2559: Type '"✅ تم إرسال طلب السحب بنجاح!"' has no properties in common with type 'Toast'.
+03:54:53.140 client/src/components/wallet-section.tsx(188,15): error TS2559: Type '"📝 ستظهر عملية السحب في تاريخ العمليات أدناه"' has no properties in common with type 'Toast'.
+03:54:53.140 client/src/components/wallet-section.tsx(192,56): error TS2554: Expected 1 arguments, but got 2.
+03:54:53.140 client/src/components/wallet-section.tsx(198,53): error TS2339: Property 'settings' does not exist on type '{}'.
+03:54:53.140 client/src/components/wallet-section.tsx(235,53): error TS2339: Property 'settings' does not exist on type '{}'.
+03:54:53.141 client/src/components/wallet-section.tsx(238,38): error TS2339: Property 'settings' does not exist on type '{}'.
+03:54:53.141 client/src/components/wallet-section.tsx(284,19): error TS2559: Type '"✅ تم إرسال طلب الإيداع بنجاح!"' has no properties in common with type 'Toast'.
+03:54:53.142 client/src/components/wallet-section.tsx(300,23): error TS2559: Type '"📝 ستظهر عملية الإيداع في تاريخ العمليات أدناه"' has no properties in common with type 'Toast'.
+03:54:53.142 client/src/components/wallet-section.tsx(304,64): error TS2554: Expected 1 arguments, but got 2.
+03:54:53.142 client/src/components/wallet-section.tsx(351,44): error TS2339: Property 'settings' does not exist on type '{}'.
+03:54:53.143 client/src/components/wallet-section.tsx(375,40): error TS2339: Property 'settings' does not exist on type '{}'.
+03:54:53.143 client/src/components/wallet-section.tsx(389,27): error TS2339: Property 'methods' does not exist on type '{}'.
+03:54:53.143 client/src/components/wallet-section.tsx(389,53): error TS2339: Property 'methods' does not exist on type '{}'.
+03:54:53.143 client/src/components/wallet-section.tsx(389,68): error TS7006: Parameter 'method' implicitly has an 'any' type.
+03:54:53.144 client/src/components/wallet-section.tsx(399,29): error TS2339: Property 'methods' does not exist on type '{}'.
+03:54:53.144 client/src/components/wallet-section.tsx(400,23): error TS7006: Parameter 'method' implicitly has an 'any' type.
+03:54:53.144 client/src/components/wallet-section.tsx(401,21): error TS7006: Parameter 'method' implicitly has an 'any' type.
+03:54:53.144 client/src/components/wallet-section.tsx(472,37): error TS2339: Property 'methods' does not exist on type '{}'.
+03:54:53.148 client/src/components/wallet-section.tsx(472,53): error TS7006: Parameter 'method' implicitly has an 'any' type.
+03:54:53.148 client/src/components/wallet-section.tsx(472,85): error TS7006: Parameter 'method' implicitly has an 'any' type.
+03:54:53.148 client/src/components/wallet-section.tsx(518,38): error TS2339: Property 'settings' does not exist on type '{}'.
+03:54:53.149 client/src/components/wallet-section.tsx(758,9): error TS2322: Type '{ isOpen: boolean; onClose: () => void; type: "exchange"; reward: number; message: string; onContinue: () => void; continueButtonText: string; }' is not assignable to type 'IntrinsicAttributes & ConfirmationModalProps'.
+03:54:53.149   Property 'message' does not exist on type 'IntrinsicAttributes & ConfirmationModalProps'.
+03:54:53.149 client/src/components/wallet-section.tsx(758,119): error TS2345: Argument of type 'string' is not assignable to parameter of type '"usd" | "egp"'.
+03:54:53.149 client/src/components/wallet-section.tsx(907,19): error TS2322: Type 'string | boolean' is not assignable to type 'boolean | undefined'.
+03:54:53.150   Type 'string' is not assignable to type 'boolean | undefined'.
+03:54:53.150 
+03:54:53.187 client/src/components/top-bar.tsx(26,24): error TS2339: Property 'telegramPhotoUrl' does not exist on type '{ id: number; telegramId: string; username: string; firstName: string; lastName: string | null; points: number; coinBalance: number; usdBalance: number; egpBalance: number; investmentUsdBalance: number; ... 7 more ...; createdAt: Date; }'.
+03:54:53.187 client/src/components/top-bar.tsx(28,32): error TS2339: Property 'telegramPhotoUrl' does not exist on type '{ id: number; telegramId: string; username: string; firstName: string; lastName: string | null; points: number; coinBalance: number; usdBalance: number; egpBalance: number; investmentUsdBalance: number; ... 7 more ...; createdAt: Date; }'.
+03:54:53.187 
+03:54:53.338 client/src/components/link-tasks-section.tsx(97,57): error TS2554: Expected 1 arguments, but got 2.
+03:54:53.339 
+03:54:53.411 client/src/components/friends-section.tsx(39,13): error TS2559: Type '"تم نسخ رابط الدعوة!"' has no properties in common with type 'Toast'.
+03:54:53.417 client/src/components/friends-section.tsx(41,31): error TS2554: Expected 1 arguments, but got 2.
+03:54:53.417 
+03:54:53.513 client/src/components/connect-wallet-button.tsx(14,11): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Toast'.
+03:54:53.514   Type '"Wallet disconnected"' has no properties in common with type 'Toast'.
+03:54:53.514 
+03:54:53.654 client/src/components/app-tasks-section.tsx(33,5): error TS2322: Type '({ taskId, taskName }: { taskId: number; taskName: string; }) => Promise<any>' is not assignable to type 'MutationFunction<any, { taskId: number; }>'.
+03:54:53.654   Types of parameters '__0' and 'variables' are incompatible.
+03:54:53.654     Property 'taskName' is missing in type '{ taskId: number; }' but required in type '{ taskId: number; taskName: string; }'.
+03:54:53.655 client/src/components/app-tasks-section.tsx(88,57): error TS2554: Expected 1 arguments, but got 2.
+03:54:53.655 
+03:54:55.932 client/src/components/admin/withdrawal-info-settings.tsx(17,5): error TS2769: No overload matches this call.
+03:54:55.934   Overload 1 of 3, '(options: DefinedInitialDataOptions<unknown, Error, unknown, string[]>, queryClient?: QueryClient | undefined): DefinedUseQueryResult<unknown, Error>', gave the following error.
+03:54:55.935     Object literal may only specify known properties, and 'onSuccess' does not exist in type 'DefinedInitialDataOptions<unknown, Error, unknown, string[]>'.
+03:54:55.936   Overload 2 of 3, '(options: UndefinedInitialDataOptions<unknown, Error, unknown, string[]>, queryClient?: QueryClient | undefined): UseQueryResult<unknown, Error>', gave the following error.
+03:54:55.936     Object literal may only specify known properties, and 'onSuccess' does not exist in type 'UndefinedInitialDataOptions<unknown, Error, unknown, string[]>'.
+03:54:55.936   Overload 3 of 3, '(options: UseQueryOptions<unknown, Error, unknown, string[]>, queryClient?: QueryClient | undefined): UseQueryResult<unknown, Error>', gave the following error.
+03:54:55.938     Object literal may only specify known properties, and 'onSuccess' does not exist in type 'UseQueryOptions<unknown, Error, unknown, string[]>'.
+03:54:55.939 client/src/components/admin/withdrawal-info-settings.tsx(17,17): error TS7006: Parameter 'data' implicitly has an 'any' type.
+03:54:55.941 client/src/components/admin/withdrawal-info-settings.tsx(27,13): error TS2559: Type '"Withdrawal info updated successfully!"' has no properties in common with type 'Toast'.
+03:54:55.942 client/src/components/admin/withdrawal-info-settings.tsx(32,49): error TS2554: Expected 1 arguments, but got 2.
+03:54:55.942 
+03:54:55.999 client/src/components/admin/withdrawal-channel-settings.tsx(20,34): error TS2339: Property 'settings' does not exist on type '{}'.
+03:54:56.000 
+03:54:56.095 client/src/components/admin/welcome-message-settings.tsx(47,13): error TS2559: Type '"Welcome message settings updated successfully!"' has no properties in common with type 'Toast'.
+03:54:56.095 client/src/components/admin/welcome-message-settings.tsx(51,59): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.096 client/src/components/admin/welcome-message-settings.tsx(59,13): error TS2559: Type 'string' has no properties in common with type 'Toast'.
+03:54:56.096 client/src/components/admin/welcome-message-settings.tsx(63,57): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.096 client/src/components/admin/welcome-message-settings.tsx(80,54): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.096 
+03:54:56.306 client/src/components/admin/wallet-management.tsx(64,13): error TS2559: Type '"Deposit method created successfully!"' has no properties in common with type 'Toast'.
+03:54:56.308 client/src/components/admin/wallet-management.tsx(70,48): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.308 client/src/components/admin/wallet-management.tsx(77,13): error TS2559: Type '"Deposit method deleted!"' has no properties in common with type 'Toast'.
+03:54:56.308 client/src/components/admin/wallet-management.tsx(81,48): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.308 client/src/components/admin/wallet-management.tsx(89,13): error TS2559: Type '"Withdrawal method created successfully!"' has no properties in common with type 'Toast'.
+03:54:56.308 client/src/components/admin/wallet-management.tsx(94,51): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.308 client/src/components/admin/wallet-management.tsx(101,13): error TS2559: Type '"Withdrawal method deleted!"' has no properties in common with type 'Toast'.
+03:54:56.308 client/src/components/admin/wallet-management.tsx(105,51): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.308 client/src/components/admin/wallet-management.tsx(112,13): error TS2559: Type '"Exchange rate created successfully!"' has no properties in common with type 'Toast'.
+03:54:56.308 client/src/components/admin/wallet-management.tsx(117,64): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.309 client/src/components/admin/wallet-management.tsx(125,13): error TS2559: Type '"Exchange rate updated successfully!"' has no properties in common with type 'Toast'.
+03:54:56.309 client/src/components/admin/wallet-management.tsx(129,64): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.309 client/src/components/admin/wallet-management.tsx(136,13): error TS2559: Type '"Exchange rate deleted successfully!"' has no properties in common with type 'Toast'.
+03:54:56.309 client/src/components/admin/wallet-management.tsx(140,64): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.309 
+03:54:56.528 client/src/components/admin/task-management.tsx(46,13): error TS2559: Type '"App task created successfully!"' has no properties in common with type 'Toast'.
+03:54:56.529 client/src/components/admin/task-management.tsx(51,42): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.529 client/src/components/admin/task-management.tsx(61,13): error TS2559: Type '"Link task created successfully!"' has no properties in common with type 'Toast'.
+03:54:56.530 client/src/components/admin/task-management.tsx(66,43): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.530 client/src/components/admin/task-management.tsx(73,13): error TS2559: Type '"App task deleted!"' has no properties in common with type 'Toast'.
+03:54:56.530 client/src/components/admin/task-management.tsx(77,42): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.530 client/src/components/admin/task-management.tsx(84,13): error TS2559: Type '"Link task deleted!"' has no properties in common with type 'Toast'.
+03:54:56.530 client/src/components/admin/task-management.tsx(88,43): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.531 
+03:54:56.572 client/src/components/admin/support-settings.tsx(30,13): error TS2559: Type '"Support settings updated successfully!"' has no properties in common with type 'Toast'.
+03:54:56.573 client/src/components/admin/support-settings.tsx(34,67): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.573 client/src/components/admin/support-settings.tsx(42,49): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.573 
+03:54:56.763 client/src/components/admin/points-exchange-settings.tsx(22,23): error TS2339: Property 'settings' does not exist on type '{}'.
+03:54:56.764 client/src/components/admin/points-exchange-settings.tsx(23,37): error TS2339: Property 'settings' does not exist on type '{}'.
+03:54:56.764 client/src/components/admin/points-exchange-settings.tsx(24,35): error TS2339: Property 'settings' does not exist on type '{}'.
+03:54:56.764 client/src/components/admin/points-exchange-settings.tsx(26,21): error TS2339: Property 'settings' does not exist on type '{}'.
+03:54:56.764 
+03:54:56.806 client/src/components/admin/mandatory-channels-settings.tsx(31,13): error TS2559: Type '"✅ تمت إضافة القناة بنجاح"' has no properties in common with type 'Toast'.
+03:54:56.806 client/src/components/admin/mandatory-channels-settings.tsx(37,48): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.807 client/src/components/admin/mandatory-channels-settings.tsx(44,13): error TS2559: Type '"✅ تم حذف القناة بنجاح"' has no properties in common with type 'Toast'.
+03:54:56.807 client/src/components/admin/mandatory-channels-settings.tsx(49,46): error TS2554: Expected 1 arguments, but got 2.
+03:54:56.807 
+03:54:57.058 client/src/components/admin/investment-management.tsx(48,13): error TS2559: Type '"Investment package created successfully!"' has no properties in common with type 'Toast'.
+03:54:57.058 client/src/components/admin/investment-management.tsx(62,69): error TS2554: Expected 1 arguments, but got 2.
+03:54:57.059 client/src/components/admin/investment-management.tsx(69,13): error TS2559: Type '"Investment package deleted successfully!"' has no properties in common with type 'Toast'.
+03:54:57.059 client/src/components/admin/investment-management.tsx(74,69): error TS2554: Expected 1 arguments, but got 2.
+03:54:57.059 client/src/components/admin/investment-management.tsx(82,13): error TS2559: Type '"Package status updated!"' has no properties in common with type 'Toast'.
+03:54:57.059 client/src/components/admin/investment-management.tsx(87,65): error TS2554: Expected 1 arguments, but got 2.
+03:54:57.060 client/src/components/admin/investment-management.tsx(94,13): error TS2559: Type '"Deposit request approved!"' has no properties in common with type 'Toast'.
+03:54:57.060 client/src/components/admin/investment-management.tsx(98,59): error TS2554: Expected 1 arguments, but got 2.
+03:54:57.060 client/src/components/admin/investment-management.tsx(105,13): error TS2559: Type '"Deposit request rejected!"' has no properties in common with type 'Toast'.
+03:54:57.060 client/src/components/admin/investment-management.tsx(109,58): error TS2554: Expected 1 arguments, but got 2.
+03:54:57.060 client/src/components/admin/investment-management.tsx(377,57): error TS2345: Argument of type 'string' is not assignable to parameter of type '"usd" | "egp"'.
+03:54:57.060 
+03:54:57.194 client/src/components/admin/exchange-rate-info-settings.tsx(16,5): error TS2769: No overload matches this call.
+03:54:57.194   Overload 1 of 3, '(options: DefinedInitialDataOptions<unknown, Error, unknown, string[]>, queryClient?: QueryClient | undefined): DefinedUseQueryResult<unknown, Error>', gave the following error.
+03:54:57.194     Object literal may only specify known properties, and 'onSuccess' does not exist in type 'DefinedInitialDataOptions<unknown, Error, unknown, string[]>'.
+03:54:57.195   Overload 2 of 3, '(options: UndefinedInitialDataOptions<unknown, Error, unknown, string[]>, queryClient?: QueryClient | undefined): UseQueryResult<unknown, Error>', gave the following error.
+03:54:57.195     Object literal may only specify known properties, and 'onSuccess' does not exist in type 'UndefinedInitialDataOptions<unknown, Error, unknown, string[]>'.
+03:54:57.195   Overload 3 of 3, '(options: UseQueryOptions<unknown, Error, unknown, string[]>, queryClient?: QueryClient | undefined): UseQueryResult<unknown, Error>', gave the following error.
+03:54:57.195     Object literal may only specify known properties, and 'onSuccess' does not exist in type 'UseQueryOptions<unknown, Error, unknown, string[]>'.
+03:54:57.195 client/src/components/admin/exchange-rate-info-settings.tsx(16,17): error TS7006: Parameter 'data' implicitly has an 'any' type.
+03:54:57.195 client/src/components/admin/exchange-rate-info-settings.tsx(26,13): error TS2559: Type '"Exchange rate info updated successfully!"' has no properties in common with type 'Toast'.
+03:54:57.195 client/src/components/admin/exchange-rate-info-settings.tsx(31,52): error TS2554: Expected 1 arguments, but got 2.
+03:54:57.195 
+03:54:57.430 client/src/components/admin/big-task-management.tsx(99,13): error TS2559: Type '"Task created successfully!"' has no properties in common with type 'Toast'.
+03:54:57.430 client/src/components/admin/big-task-management.tsx(105,55): error TS2554: Expected 1 arguments, but got 2.
+03:54:57.431 client/src/components/admin/big-task-management.tsx(113,13): error TS2559: Type '"Task updated successfully!"' has no properties in common with type 'Toast'.
+03:54:57.431 client/src/components/admin/big-task-management.tsx(120,55): error TS2554: Expected 1 arguments, but got 2.
+03:54:57.431 client/src/components/admin/big-task-management.tsx(127,13): error TS2559: Type '"Task deleted successfully!"' has no properties in common with type 'Toast'.
+03:54:57.431 client/src/components/admin/big-task-management.tsx(131,55): error TS2554: Expected 1 arguments, but got 2.
+03:54:57.431 client/src/components/admin/big-task-management.tsx(138,13): error TS2559: Type '"Submission approved and rewards sent!"' has no properties in common with type 'Toast'.
+03:54:57.431 client/src/components/admin/big-task-management.tsx(143,62): error TS2554: Expected 1 arguments, but got 2.
+03:54:57.431 client/src/components/admin/big-task-management.tsx(151,13): error TS2559: Type '"Submission rejected!"' has no properties in common with type 'Toast'.
+03:54:57.431 client/src/components/admin/big-task-management.tsx(159,61): error TS2554: Expected 1 arguments, but got 2.
+03:54:57.432 
+03:54:57.611 client/src/lib/utils.ts(41,47): error TS2552: Cannot find name 'UserId'. Did you mean 'userId'?
+03:54:57.612 
+03:55:02.534 Build Completed in /vercel/output [48s]
+03:55:02.913 Deploying outputs...
